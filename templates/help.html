@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - HomeMade Pickles & Snacks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f1e4 0%, #fff5e6 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #4C7244, #3A5A35);
+            padding: 20px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+            color: #FFD700;
+        }
+        .main-content {
+            padding: 120px 20px 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-title h1 {
+            font-family: 'Playfair Display', serif;
+            color: #4C7244;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .page-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(76,114,68,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(76,114,68,0.2);
+        }
+        .contact-card .icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4C7244, #3A5A35);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .contact-card .icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        .contact-card h3 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .contact-card a {
+            color: #4C7244;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .contact-card a:hover {
+            color: #3A5A35;
+            text-decoration: underline;
+        }
+        .whatsapp-card {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        .whatsapp-card .icon {
+            background: rgba(255,255,255,0.2);
+        }
+        .whatsapp-card .icon i {
+            color: white;
+        }
+        .whatsapp-card h3 {
+            color: white;
+        }
+        .whatsapp-card p {
+            color: rgba(255,255,255,0.9);
+        }
+        .whatsapp-card .whatsapp-btn {
+            display: inline-block;
+            background: white;
+            color: #25D366;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .whatsapp-card .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .contact-form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(76,114,68,0.1);
+            margin-bottom: 40px;
+        }
+        .contact-form-section h2 {
+            color: #4C7244;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .contact-form-section .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4C7244;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(76,114,68,0.1);
+        }
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #4C7244, #3A5A35);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 20px auto 0;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(76,114,68,0.3);
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+        .faq-section {
+            margin-top: 50px;
+        }
+        .faq-section h2 {
+            color: #4C7244;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .faq-item {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #4C7244;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        footer {
+            background: linear-gradient(135deg, #4C7244, #3A5A35);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-content {
+                padding: 160px 15px 30px;
+            }
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            .contact-form-section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">HomeMade Pickles & Snacks</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+            <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+            <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+            <li><a href="{{ url_for('profile') }}">Profile</a></li>
+            <li><a href="{{ url_for('my_orders') }}">Orders</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </header>
+
+    <div class="main-content">
+        <div class="page-title">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you! Reach out through any of these channels.</p>
+        </div>
+
+        {% if success %}
+        <div class="success-message">
+            {{ success }}
+        </div>
+        {% endif %}
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>Available Mon-Sat<br>9:00 AM - 6:00 PM</p>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Us</h3>
+                <p>For queries and support</p>
+                <a href="mailto:support@homemadepickles.com">support@homemadepickles.com</a>
+            </div>
+
+            <div class="contact-card whatsapp-card">
+                <div class="icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>Chat with us instantly</p>
+                <a href="https://wa.me/919876543210?text=Hi,%20I%20need%20help%20with%20my%20order" target="_blank" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Chat Now
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>HomeMade Pickles & Snacks<br>Traditional Indian Sweets</p>
+            </div>
+        </div>
+
+        <div class="contact-form-section">
+            <h2>Send us a Message</h2>
+            <p class="subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
+            
+            <form method="POST" action="{{ url_for('help_center') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a topic</option>
+                            <option value="Order Issue">Order Issue</option>
+                            <option value="Payment Problem">Payment Problem</option>
+                            <option value="Product Query">Product Query</option>
+                            <option value="Delivery Inquiry">Delivery Inquiry</option>
+                            <option value="Feedback">Feedback</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Describe your issue or question in detail..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I place an order?</div>
+                <div class="faq-answer">Browse our products, add items to your cart, and proceed to checkout. Login or create an account to complete your order.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What payment methods do you accept?</div>
+                <div class="faq-answer">We accept Cash on Delivery (COD), UPI payments, and Credit/Debit cards for your convenience.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How long does delivery take?</div>
+                <div class="faq-answer">Delivery typically takes 3-5 business days within India. You'll receive tracking details once your order is shipped.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I cancel or modify my order?</div>
+                <div class="faq-answer">Yes, you can cancel or modify your order within 24 hours of placing it. Please contact our customer support immediately.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Do you offer refunds?</div>
+                <div class="faq-answer">We offer refunds for damaged or incorrect products. Please contact us within 48 hours of delivery with photos of the issue.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 HomeMade Pickles & Snacks. All rights reserved.</p>
+        <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">Preserving Traditions • Crafted with Love</p>
+    </footer>
+</body>
+</html>
+

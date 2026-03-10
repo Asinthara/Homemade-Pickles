@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veg Pickles - HomeMade Pickles & Snacks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #E65100;
+            --primary-dark: #BF360C;
+            --secondary: #FF6F00;
+            --accent: #FFB74D;
+            --dark: #1a1a1a;
+            --light: #fafafa;
+            --gray: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 12px 40px rgba(230,81,0,0.2);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Modern Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(230,81,0,0.3);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.95);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .cart-link {
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-count {
+            background: white;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 120px 40px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        .product-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .quick-view {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            opacity: 0;
+        }
+        .product-card:hover .quick-view {
+            bottom: 15px;
+            opacity: 1;
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .product-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+        
+        /* Product Detail Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.4s ease;
+        }
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--dark);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+        .modal-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+        }
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .modal-details h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .modal-description {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        .modal-price-section {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        .modal-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .modal-current-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .modal-original-price {
+            font-size: 1.3rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+        .discount-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .weight-section {
+            margin-bottom: 25px;
+        }
+        .weight-section label {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .weight-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .weight-option {
+            flex: 1;
+            min-width: 100px;
+        }
+        .weight-option input {
+            display: none;
+        }
+        .weight-option label {
+            display: block;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0;
+        }
+        .weight-option input:checked + label {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .weight-option .weight-label {
+            display: block;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        .weight-option .price-label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .quantity-section label {
+            color: var(--dark);
+            font-weight: 600;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--light);
+            padding: 5px;
+            border-radius: 30px;
+        }
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        .qty-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        .qty-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .add-to-cart-btn {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230,81,0,0.4);
+        }
+        .buy-now-btn {
+            flex: 1;
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .buy-now-btn:hover {
+            background: #000;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            main {
+                padding: 200px 20px 40px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .modal-body {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .modal-image-container {
+                height: 300px;
+            }
+            .modal-current-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🏠 HomeMade Pickles</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+            <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+            <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+            <li><a href="{{ url_for('cart') }}" class="cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a></li>
+        </ul>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>🌶️ Vegetarian Pickles</h1>
+            <p>Authentic homemade pickles made with traditional recipes</p>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card" onclick="openModal('Traditional Mango Pickle', '../static/images/MangoPickel.jpg', 'Aged to perfection with mustard seeds and aromatic spices. Our traditional mango pickle is made from the finest raw mangoes, sun-dried and mixed with a perfect blend of red chili powder, turmeric, and mustard seeds. A classic accompaniment to any meal.', 150, 280, 500, [{weight:'250g',price:150},{weight:'500g',price:280},{weight:'1kg',price:500}])">
+                <div class="product-image-container">
+                    <img src="../static/images/MangoPickel.jpg" alt="Mango Pickle" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Traditional Mango Pickle</h3>
+                    <p class="product-description">Aged to perfection with mustard seeds and aromatic spices.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹150</span>
+                        <span class="original-price">₹200</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" onclick="openModal('Zesty Lemon Pickle', '../static/images/Lemon pickel.jpg', 'Authentic Indian-style lemon pickle with traditional spices and natural preservation. Made from fresh lemons pickled in a blend of spices including red chili, turmeric, and mustard oil.', 120, 220, 400, [{weight:'250g',price:120},{weight:'500g',price:220},{weight:'1kg',price:400}])">
+                <div class="product-image-container">
+                    <img src="../static/images/Lemon pickel.jpg" alt="Lemon Pickle" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Zesty Lemon Pickle</h3>
+                    <p class="product-description">Authentic Indian-style lemon pickle with traditional spices.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹120</span>
+                        <span class="original-price">₹160</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" onclick="openModal('Tomato Pickle', '../static/images/Tomato pickle.jpg', 'Tangy and spicy tomato pickle made from ripe tomatoes. A perfect blend of sweetness and heat that adds flavor to any dish.', 130, 240, 450, [{weight:'250g',price:130},{weight:'500g',price:240},{weight:'1kg',price:450}])">
+                <div class="product-image-container">
+                    <img src="../static/images/Tomato pickle.jpg" alt="Tomato Pickle" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tomato Pickle</h3>
+                    <p class="product-description">Tangy and spicy tomato pickle made from ripe tomatoes.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹130</span>
+                        <span class="original-price">₹175</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" onclick="openModal('Kakarakaya Pickle', '../static/images/kakarakayapickle_1_1.jpg', 'Traditional bitter gourd pickle known for its unique taste and health benefits. Carefully prepared with spices and sun-dried for the perfect flavor.', 130, 240, 450, [{weight:'250g',price:130},{weight:'500g',price:240},{weight:'1kg',price:450}])">
+                <div class="product-image-container">
+                    <img src="../static/images/kakarakayapickle_1_1.jpg" alt="Kakarakaya Pickle" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Kakarakaya Pickle</h3>
+                    <p class="product-description">Traditional bitter gourd pickle with unique taste.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹130</span>
+                        <span class="original-price">₹175</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card" onclick="openModal('Chintakaya Pickle', '../static/images/Cintakaya Pickle.jpg', 'Raw tamarind pickle (Chintakaya) with a perfect balance of sour and spicy flavors. A traditional delicacy from Andhra cuisine.', 130, 240, 450, [{weight:'250g',price:130},{weight:'500g',price:240},{weight:'1kg',price:450}])">
+                <div class="product-image-container">
+                    <img src="../static/images/Cintakaya Pickle.jpg" alt="Chintakaya Pickle" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Chintakaya Pickle</h3>
+                    <p class="product-description">Raw tamarind pickle with perfect sour-spicy balance.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹130</span>
+                        <span class="original-price">₹175</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card" onclick="openModal('Spicy Pandu Mirchi', '../static/images/pandu mirchi.jpg', 'Famous Guntur-style green chili pickle. Extra spicy and flavorful, made from the finest green chilies.', 130, 240, 450, [{weight:'250g',price:130},{weight:'500g',price:240},{weight:'1kg',price:450}])">
+                <div class="product-image-container">
+                    <img src="../static/images/pandu mirchi.jpg" alt="Pandu Mirchi" class="product-image">
+                    <span class="quick-view">Quick View</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Spicy Pandu Mirchi</h3>
+                    <p class="product-description">Famous Guntur-style green chili pickle.</p>
+                    <div class="product-price">
+                        <span class="current-price">₹130</span>
+                        <span class="original-price">₹175</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img src="" alt="Product" class="modal-image" id="modalImage">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle">Product Name</h2>
+                    <p class="modal-description" id="modalDescription">Description</p>
+                    
+                    <div class="modal-price-section">
+                        <div class="modal-price">
+                            <span class="modal-current-price" id="modalPrice">₹150</span>
+                            <span class="modal-original-price" id="modalOriginalPrice">₹200</span>
+                            <span class="discount-badge" id="modalDiscount">25% OFF</span>
+                        </div>
+                        <p style="color: #2e7d32; font-size: 0.9rem; font-weight: 500;">✓ Inclusive of all taxes</p>
+                    </div>
+
+                    <div class="weight-section">
+                        <label>Select Size:</label>
+                        <div class="weight-options" id="weightOptions">
+                            <!-- Options will be dynamically inserted -->
+                        </div>
+                    </div>
+
+                    <div class="quantity-section">
+                        <label>Quantity:</label>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="updateQty(-1)">−</button>
+                            <span class="qty-value" id="qtyValue">1</span>
+                            <button class="qty-btn" onclick="updateQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="buy-now-btn" onclick="buyNow()">
+                            <i class="fas fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 HomeMade Pickles & Snacks. All rights reserved.</p>
+        <p style="margin-top: 5px; opacity: 0.8;">Preserving Traditions • Crafted with Love</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentProduct = null;
+        let selectedWeight = null;
+        let currentQty = 1;
+
+        // Initialize cart count
+        updateCartCount();
+
+        function openModal(name, image, description, minPrice, midPrice, maxPrice, weights) {
+            currentProduct = { name, image, description, minPrice, midPrice, maxPrice, weights };
+            selectedWeight = weights[0];
+            currentQty = 1;
+
+            document.getElementById('modalTitle').textContent = name;
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('modalPrice').textContent = '₹' + minPrice;
+            document.getElementById('modalOriginalPrice').textContent = '₹' + Math.round(minPrice * 1.3);
+            document.getElementById('modalDiscount').textContent = Math.round((1 - minPrice/(minPrice * 1.3)) * 100) + '% OFF';
+            document.getElementById('qtyValue').textContent = currentQty;
+
+            // Generate weight options
+            const weightOptions = document.getElementById('weightOptions');
+            weightOptions.innerHTML = weights.map((w, i) => `
+                <div class="weight-option">
+                    <input type="radio" name="weight" id="w${i}" value="${i}" ${i === 0 ? 'checked' : ''}>
+                    <label for="w${i}">
+                        <span class="weight-label">${w.weight}</span>
+                        <span class="price-label">₹${w.price}</span>
+                    </label>
+                </div>
+            `).join('');
+
+            // Add event listeners for weight options
+            document.querySelectorAll('input[name="weight"]').forEach((radio, index) => {
+                radio.addEventListener('change', () => {
+                    selectedWeight = weights[index];
+                    document.getElementById('modalPrice').textContent = '₹' + selectedWeight.price;
+                    document.getElementById('modalOriginalPrice').textContent = '₹' + Math.round(selectedWeight.price * 1.3);
+                    document.getElementById('modalDiscount').textContent = Math.round((1 - selectedWeight.price/(selectedWeight.price * 1.3)) * 100) + '% OFF';
+                });
+            });
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateQty(delta) {
+            currentQty = Math.max(1, currentQty + delta);
+            document.getElementById('qtyValue').textContent = currentQty;
+        }
+
+        function addToCartFromModal() {
+            const item = {
+                id: Date.now(),
+                name: currentProduct.name,
+                weight: selectedWeight.weight,
+                price: selectedWeight.price,
+                image: currentProduct.image,
+                qty: currentQty
+            };
+
+            const existingItem = cart.find(i => i.name === item.name && i.weight === item.weight);
+            if (existingItem) {
+                existingItem.qty += currentQty;
+            } else {
+                cart.push(item);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            closeModal();
+            
+            // Show success message
+            alert('✅ Added to cart!');
+        }
+
+        function buyNow() {
+            // Add item to cart
+            const item = {
+                id: Date.now(),
+                name: currentProduct.name,
+                weight: selectedWeight.weight,
+                price: selectedWeight.price,
+                image: currentProduct.image,
+                qty: currentQty
+            };
+
+            const existingItem = cart.find(i => i.name === item.name && i.weight === item.weight);
+            if (existingItem) {
+                existingItem.qty += currentQty;
+            } else {
+                cart.push(item);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            closeModal();
+            
+            // Redirect to checkout
+            window.location.href = '/checkout';
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        // Close modal on outside click
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Keyboard escape to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
